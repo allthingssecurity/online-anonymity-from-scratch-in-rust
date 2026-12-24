@@ -13,6 +13,7 @@ use crate::prime::smallest_divisor;
 use crate::random::Random;
 use crate::rsa::{PublicKey, SecretKey};
 use crate::sha512::sha384;
+use crate::small_coins;
 
 const USAGE: &str = "use one of:
   carbon pencil [SLIP SECRET]
@@ -27,7 +28,11 @@ const USAGE: &str = "use one of:
   carbon fair [--seed N]
   carbon cheat [--seed N]
   carbon twice [--seed N]
-  carbon chances [--seed N]";
+  carbon chances [--seed N]
+  carbon points [SLIP SECRET]
+  carbon smallcoin [--seed N]
+  carbon sizes [--seed N]
+  carbon marked [--seed N]";
 
 /// Run one command and give back what it prints.
 pub fn run(words: &[String]) -> Result<String, Error> {
@@ -57,6 +62,13 @@ pub fn run(words: &[String]) -> Result<String, Error> {
         ["cheat"] => fair::cheats(&mut source(seed)?),
         ["twice"] => field::twice(&mut source(seed)?),
         ["chances"] => field::chances(&mut source(seed)?),
+        ["points"] => Ok(small_coins::points()),
+        ["points", slip, secret] => {
+            small_coins::story(number(slip)?, number(secret)?)
+        }
+        ["smallcoin"] => small_coins::coin(&mut source(seed)?),
+        ["sizes"] => small_coins::sizes(&mut source(seed)?),
+        ["marked"] => small_coins::marked(&mut source(seed)?),
         _ => Err(Error::Usage(USAGE.to_string())),
     }
 }

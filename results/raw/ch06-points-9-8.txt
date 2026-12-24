@@ -1,0 +1,9 @@
+bank     public point (0, 6)
+visitor  slip 9 is the point (9, 16)
+visitor  8 × (5, 1) = (13, 7)
+visitor  (9, 16) + (13, 7) = (16, 4)
+bank     sees (16, 4), sends back (3, 16)
+visitor  8 × (0, 6) = (5, 16)
+visitor  (3, 16) − (5, 16) = (10, 11)
+bank     7 × (9, 16) = (10, 11)
+bank     slip 9: signed by this bank

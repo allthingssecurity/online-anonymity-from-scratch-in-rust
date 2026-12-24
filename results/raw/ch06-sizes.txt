@@ -1,0 +1,6 @@
+random: seed 6
+bytes           RSA 2048  secp256k1
+serial number         32         32
+signature            256         33
+coin                 288         65
+envelope             256         33

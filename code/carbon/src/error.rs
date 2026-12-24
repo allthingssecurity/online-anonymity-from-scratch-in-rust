@@ -46,6 +46,10 @@ pub enum Error {
     Network(String),
     /// The other side said no, for this reason.
     Refused(String),
+    /// Bytes that are not a point on the curve, or the zero point.
+    BadPoint,
+    /// A proof of sameness that does not hold.
+    BadProof,
     /// Words on the command line that carbon does not know.
     Usage(String),
 }
@@ -74,6 +78,8 @@ impl fmt::Display for Error {
             Error::NotUnderstood => write!(f, "I don't understand"),
             Error::Network(why) => write!(f, "no connection: {why}"),
             Error::Refused(why) => write!(f, "{why}"),
+            Error::BadPoint => write!(f, "not a point on the curve"),
+            Error::BadProof => write!(f, "the proof is not good"),
             Error::Usage(text) => write!(f, "{text}"),
         }
     }

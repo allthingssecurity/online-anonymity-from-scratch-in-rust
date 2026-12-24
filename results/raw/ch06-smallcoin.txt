@@ -1,0 +1,9 @@
+random: seed 6
+bank     public point 024d523a…76592670
+visitor  slip         1de65fbf…5cfd0bd8
+visitor  its point    02884926…ed3660e8
+visitor  sends        02eae92e…97bf108c
+bank     returns      021d8a89…14acb531
+visitor  signature    0208e3f3…0a7f8e0d
+bank     this slip: good
+bank     one bit changed: the signature is not good

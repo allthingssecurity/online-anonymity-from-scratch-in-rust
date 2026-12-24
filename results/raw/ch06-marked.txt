@@ -1,0 +1,12 @@
+random: seed 6
+board      public point 024d523a…76592670
+visitor 1  the proof is good
+visitor 2  the proof is good
+visitor 3  the proof is not good
+visitor 4  the proof is good
+visitor 5  the proof is good
+coin back  the usual key, nobody in particular
+coin back  MARKED, sold to visitor 3
+coin back  the usual key, nobody in particular
+coin back  the usual key, nobody in particular
+coin back  the usual key, nobody in particular

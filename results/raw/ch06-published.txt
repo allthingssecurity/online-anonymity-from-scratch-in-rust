@@ -1,0 +1,13 @@
+coins, legacy NUT-00
+  hash to curve 1             as published
+  hash to curve 2             as published
+  hash to curve 3             as published
+  blinded message 1           as published
+  blinded message 2           as published
+  blinded signature 1         as published
+  blinded signature 2         as published
+proofs, legacy NUT-12
+  hash_e                      as published
+  deterministic nonce         as published
+  proof on a blind signature  as published
+  proof on a coin             as published
