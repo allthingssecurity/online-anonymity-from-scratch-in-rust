@@ -1,0 +1,4 @@
+# Keys and signatures made while following the chapters.
+*.public
+*.secret
+*.signature

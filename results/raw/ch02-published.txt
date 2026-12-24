@@ -1,0 +1,6 @@
+1978 paper, clock of 2773 hours
+  same numbers: 10 of 10
+NIST, clocks of 2048 bits
+  same signatures: 15
+  refused as too large, as NIST says: 15
+  different: 0
