@@ -1,0 +1,27 @@
+random: seeds 9 to 108, one fair each
+                            named rightly    named wrongly  not named  crowd
+ONE VISIT                   low  mid high    low  mid high        mid    mid
+as they like                 60   77   89      9   21   39        900      4
+coins of 1 only              60   77   89      9   21   39        900      4
+some more than needed        23   34   47      0    3    8        963     10
+some more, coins of 1 only    0    0    2      0    0    2       1000     41
+everybody 32                  0    0    0      0    0    2       1000     72
+before ten                    0    0    2      0    0    3       1000     52
+everybody 32, before ten      0    0    0      0    0    0       1000   1000
+THREE VISITS BY THE SAME PERSON
+as they like                878  906  930      0    3    8         91      1
+coins of 1 only             878  906  930      0    3    8         91      1
+some more than needed       900  924  947      0    3    8         74      1
+some more, coins of 1 only  714  746  787      5   12   21        242      1
+everybody 32                517  549  589     28   44   63        408      1
+before ten                  604  641  685     22   32   44        328      1
+everybody 32, before ten      0    0    0      0    0    0       1000   1000
+WHAT IT COSTS, for each visitor on average
+                           left over   coins signed
+as they like                     2.1            2.4
+coins of 1 only                  2.1           13.3
+some more than needed            8.0            4.3
+some more, coins of 1 only       8.0           19.2
+everybody 32                    20.8            4.0
+before ten                       2.0            2.4
+everybody 32, before ten        20.8            4.0

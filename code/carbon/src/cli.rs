@@ -5,6 +5,7 @@ use std::fs;
 use crate::big::Big;
 use crate::blind::{self, Variant};
 use crate::claims;
+use crate::crowd;
 use crate::error::Error;
 use crate::fair;
 use crate::field;
@@ -40,7 +41,11 @@ const USAGE: &str = "use one of:
   carbon tent [--seed N]
   carbon vote [--extra N] [--seed N] NAME
   carbon count NAME.box NAME.public
-  carbon rides [--seed N]";
+  carbon rides [--seed N]
+  carbon crowd [--seed N]
+  carbon crowd fairs [--seed N]
+  carbon crowd cures [--seed N]
+  carbon poster [--seed N]";
 
 /// Run one command and give back what it prints.
 pub fn run(words: &[String]) -> Result<String, Error> {
@@ -92,6 +97,11 @@ pub fn run(words: &[String]) -> Result<String, Error> {
             claims::count(&read(ballots)?, &key)
         }
         ["rides"] => claims::rides(&mut source(seed)?),
+        ["crowd"] => crowd::one_fair(&mut source(seed)?),
+        // Many fairs, each from a seed of its own: always repeatable.
+        ["crowd", "fairs"] => crowd::many_fairs(seed.unwrap_or(1)),
+        ["crowd", "cures"] => crowd::cures(seed.unwrap_or(1)),
+        ["poster"] => crowd::poster(&mut source(seed)?),
         _ => Err(Error::Usage(USAGE.to_string())),
     }
 }

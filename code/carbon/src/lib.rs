@@ -8,6 +8,7 @@ pub mod blind;
 pub mod claims;
 pub mod cli;
 pub mod coin;
+pub mod crowd;
 pub mod curve;
 pub mod ecash;
 pub mod error;

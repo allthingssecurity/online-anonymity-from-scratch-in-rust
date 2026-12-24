@@ -1,0 +1,9 @@
+random: seeds 9 to 108, one fair each
+                            named rightly    named wrongly  not named  crowd
+the watcher looks at        low  mid high    low  mid high        mid    mid
+amounts                       0    0    2      0    0    3       1000     52
+times                         0    0    0      0    0    2       1000     72
+both                         60   77   89      9   21   39        900      4
+both, on 2 days             633  678  707      1    5   12        318      1
+both, on 3 days             878  906  930      0    3    8         91      1
+both, on 4 days             958  972  984      0    1    4         27      1

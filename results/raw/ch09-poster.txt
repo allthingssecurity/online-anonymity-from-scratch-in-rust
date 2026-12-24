@@ -1,0 +1,7 @@
+random: seed 9
+on the poster      bb466340…07aa92ac
+baker's wallet     bb466340…07aa92ac
+gardener's wallet  fd2ab8e1…3dd53bf0
+the gardener's coin of 16
+  checked with the special key: good
+  checked with the poster's key: the signature is not good
