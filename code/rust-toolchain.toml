@@ -1,0 +1,6 @@
+# The compiler every chapter is built and tested with. rustup reads this
+# file and installs the toolchain the first time cargo runs in this folder.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

@@ -1,0 +1,3 @@
+# The build folder: target/ at the root of this checkout.
+[build]
+target-dir = "../target"

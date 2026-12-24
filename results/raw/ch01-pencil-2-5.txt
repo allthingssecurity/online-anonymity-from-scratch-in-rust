@@ -1,0 +1,8 @@
+clock    33 hours
+visitor  slip 2, secret 5
+visitor  5 × 5 × 5 = 125, which is 26
+visitor  2 × 26 = 52, which is 19
+bank     sees 19, sends back 13
+visitor  13 × 20 = 260, which is 29
+stall    29 × 29 × 29 = 24389, which is 2
+stall    slip 2: signed by the bank
