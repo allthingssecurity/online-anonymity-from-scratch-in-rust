@@ -1,0 +1,8 @@
+random: seed 8
+desk: 12 names ticked and signed
+first voter: Low Tide, number 4855f17a…0cad627a
+ballot box
+  the same ballot again              refused: this number was used before
+  another band written on it         refused: the signature is not good
+  a ballot signed as a ride          refused: the signature is not good
+wrote prize.box and prize.public

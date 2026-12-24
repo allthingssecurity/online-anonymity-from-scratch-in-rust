@@ -1,0 +1,6 @@
+good ballots: 11
+  Brass Hats  3
+  Low Tide    4
+  The Kites   4
+refused: 1
+  line 2: the signature is not good

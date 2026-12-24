@@ -1,0 +1,8 @@
+random: seed 8
+gate: one ID seen, 4 signed
+beer tent
+  token 1, number 884855f1…010cad62  over 18
+  token 2, number 56891697…4348cf85  over 18
+  token 1 again                      refused: this number was used before
+  "over 18", signed as a ride        refused: the signature is not good
+  token 3, lent to a friend          over 18

@@ -5,6 +5,7 @@ pub mod bank;
 pub mod base64url;
 pub mod big;
 pub mod blind;
+pub mod claims;
 pub mod cli;
 pub mod coin;
 pub mod curve;

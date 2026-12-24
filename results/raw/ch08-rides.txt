@@ -1,0 +1,7 @@
+random: seed 8
+desk: one child ticked, 3 signed
+big wheel
+  token 1, number 7d81863b…cb06100c  one ride
+  token 2, number 65e2ec48…09a7c623  one ride
+  token 2 again                      refused: this number was used before
+  token 3, from a friend             one ride

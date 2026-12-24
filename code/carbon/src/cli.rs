@@ -4,6 +4,7 @@ use std::fs;
 
 use crate::big::Big;
 use crate::blind::{self, Variant};
+use crate::claims;
 use crate::error::Error;
 use crate::fair;
 use crate::field;
@@ -35,7 +36,11 @@ const USAGE: &str = "use one of:
   carbon sizes [--seed N]
   carbon marked [--seed N]
   carbon tickets [--seed N]
-  carbon site [--port N] [--seed N]";
+  carbon site [--port N] [--seed N]
+  carbon tent [--seed N]
+  carbon vote [--extra N] [--seed N] NAME
+  carbon count NAME.box NAME.public
+  carbon rides [--seed N]";
 
 /// Run one command and give back what it prints.
 pub fn run(words: &[String]) -> Result<String, Error> {
@@ -43,6 +48,7 @@ pub fn run(words: &[String]) -> Result<String, Error> {
     let bits = option(&mut words, "--bits")?;
     let seed = option(&mut words, "--seed")?;
     let port = option(&mut words, "--port")?;
+    let extra = option(&mut words, "--extra")?;
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
     match words[..] {
         [] => Ok(format!("carbon {}", env!("CARGO_PKG_VERSION"))),
@@ -79,6 +85,13 @@ pub fn run(words: &[String]) -> Result<String, Error> {
                 .map_err(|_| Error::Usage("no such port".to_string()))?;
             tickets::open_site(port, &mut source(seed)?)
         }
+        ["tent"] => claims::tent(&mut source(seed)?),
+        ["vote", name] => vote(name, extra.unwrap_or(0), &mut source(seed)?),
+        ["count", ballots, key] => {
+            let key = PublicKey::from_text(&read(key)?)?;
+            claims::count(&read(ballots)?, &key)
+        }
+        ["rides"] => claims::rides(&mut source(seed)?),
         _ => Err(Error::Usage(USAGE.to_string())),
     }
 }
@@ -206,6 +219,17 @@ fn forge(bits: usize, random: &mut Random) -> Result<String, Error> {
     };
     lines.push(format!("  as a signature on 20: {verdict}"));
     Ok(lines.join("\n"))
+}
+
+/// Hold the vote for the best band, and publish the box.
+fn vote(name: &str, extra: u64, random: &mut Random) -> Result<String, Error> {
+    let vote = claims::vote(extra, random)?;
+    write(&format!("{name}.box"), &vote.ballots)?;
+    write(&format!("{name}.public"), &vote.key.to_text())?;
+    Ok(format!(
+        "{}\nwrote {name}.box and {name}.public",
+        vote.shown
+    ))
 }
 
 /// Takes `--name N` out of the words, wherever it stands.

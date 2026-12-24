@@ -1,0 +1,5 @@
+good ballots: 15
+  Brass Hats  3
+  Low Tide    5
+  The Kites   7
+refused: 0
