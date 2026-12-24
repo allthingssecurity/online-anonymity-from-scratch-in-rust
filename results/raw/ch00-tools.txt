@@ -1,0 +1,6 @@
+# macOS 27.2.1, arm64
+xcode-select: note: Command line tools are already installed. Use "Software Update" in System Settings or the softwareupdate command line interface to install updates
+git version 2.54.0 (Apple Git-157)
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+# before Rust is there
+zsh:1: command not found: cargo

@@ -1,0 +1,31 @@
+random: seed 4
+SOLD
+time   account   value  envelope           signed envelope
+10:05  baker         8  62d2c805…b7465219  acb07ea3…8a2c5d2a
+10:05  baker         4  5a5f7c8a…bf353a41  9f102d1a…64358ae8
+10:05  baker         1  1ea7e1fb…063472a4  68bd4d69…2b6abb82
+10:10  teacher       8  37dd6c37…48fe9650  00314ee4…d8f50760
+10:10  teacher       4  664784a3…dcb11bfb  4e9673bc…7e6ecc43
+10:10  teacher       1  0ba99e20…9254a00f  252d73e2…d27a7fad
+10:20  drummer       8  552a4c35…acd55a5d  4ddff9bd…b3c98333
+10:20  drummer       4  437d92fe…c67ba598  774fab8f…991f3887
+10:20  drummer       1  692cfc8c…ec1d7fff  115c35e7…5a4b48ab
+10:40  gardener     16  8c090b23…75544f93  1c4c82ab…ea7c1c53
+HANDED IN
+time   stall     value  serial number      signature
+11:05  lemonade      4  d057163b…e9092bec  a0ea991e…43047179
+11:05  lemonade      1  685181aa…f1cd9ad6  daf1a247…13ba5662
+11:10  lemonade     16  c7b81ad4…c815993c  12f0f441…7062cefd
+11:12  lemonade      4  cbcc3369…790eb91e  2b8db43a…08d2e2d4
+11:12  lemonade      1  b0d8f255…2c5c5d68  345f50c2…0c64e452
+11:30  books         8  f6e4200d…a1c14147  c354138c…64bf9e7a
+11:45  lemonade      4  b0d8e2ba…8070c13e  30a2f32a…db067c6e
+11:45  lemonade      1  bacb1c88…cf0a89d3  9c4b1b53…44cf6fce
+11:50  books         8  64ebe8ba…bab154b6  bb28654d…4169f50a
+COMPARED
+numbers that stand in both lists: 0
+value  sold  handed in  pairs  pairs that fit
+    1     3          3      9               9
+    4     3          3      9               9
+    8     3          2      6               6
+   16     1          1      1               1

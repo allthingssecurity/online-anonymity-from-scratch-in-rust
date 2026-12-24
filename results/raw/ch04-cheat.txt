@@ -1,0 +1,10 @@
+random: seed 4
+a signature made up at home         the signature is not good
+a coin of 1, handed in as 16        the signature is not good
+one bit of the serial changed       the signature is not good
+the same coin twice in one payment  this coin is already spent
+the coin at the lemonade stall      paid
+the same coin at the book stall     this coin is already spent
+one request for a coin, sent twice
+  the same answer: true
+  charged: 1

@@ -1,0 +1,137 @@
+
+# get the code
+$ git clone ADDRESS online-anonymity-from-scratch-in-rust
+Cloning into 'online-anonymity-from-scratch-in-rust'...
+done.
+
+# chapter 1
+$ git checkout ch01
+Note: switching to 'ch01'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 08ee8fa Chapter 1 code: the envelope on a clock of 33 hours
+
+# first build, which also fetches the pinned Rust
+$ cargo run
+info: syncing channel updates for 1.100.1-aarch64-apple-darwin
+info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+info: downloading 5 components
+warn: the missing active toolchain `1.100.1-aarch64-apple-darwin` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+   Compiling carbon v0.1.0 (~/code/online-anonymity-from-scratch-in-rust/code/carbon)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 1.91s
+     Running `../target/debug/carbon`
+carbon 0.1.0
+
+# again, with nothing to do
+$ cargo run
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.00s
+     Running `../target/debug/carbon`
+carbon 0.1.0
+
+# an edit in the way
+$ git checkout ch02
+error: Your local changes to the following files would be overwritten by checkout:
+	code/carbon/src/main.rs
+Please commit your changes or stash them before you switch branches.
+Aborting
+[exit status 1]
+
+# keep the edit on a branch of your own
+$ git config --global user.name Your Name
+$ git config --global user.email you@example.com
+$ git switch -c my-ch01
+Switched to a new branch 'my-ch01'
+$ git commit -am My changes
+[my-ch01 30e2bc5] My changes
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git checkout ch02
+Note: switching to 'ch02'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at ea31371 Chapter 2 code: big numbers, primes, RSA keys, signing and checking
+$ cargo run
+   Compiling carbon v0.1.0 (~/code/online-anonymity-from-scratch-in-rust/code/carbon)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.62s
+     Running `../target/debug/carbon`
+carbon 0.1.0
+$ git checkout my-ch01
+Previous HEAD position was ea31371 Chapter 2 code: big numbers, primes, RSA keys, signing and checking
+Switched to branch 'my-ch01'
+$ cargo run
+   Compiling carbon v0.1.0 (~/code/online-anonymity-from-scratch-in-rust/code/carbon)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.32s
+     Running `../target/debug/carbon`
+my carbon 0.1.0
+
+# or throw it away
+$ git restore .
+$ git status --short
+
+# a chapter name that does not exist
+$ git checkout ch1
+error: pathspec 'ch1' did not match any file(s) known to git
+[exit status 1]
+
+# the wrong folder
+$ cargo run
+error: could not find `Cargo.toml` in `~` or any parent directory
+[exit status 101]
+$ git checkout ch01
+fatal: not a git repository (or any of the parent directories): .git
+[exit status 128]
+
+# no network, or a wrong address
+$ git clone https://no-such-host.invalid/x.git
+Cloning into 'x'...
+fatal: unable to access 'https://no-such-host.invalid/x.git/': Could not resolve host: no-such-host.invalid
+[exit status 128]
+
+# no build tools
+$ env DEVELOPER_DIR=/nowhere cargo run
+   Compiling carbon v0.1.0 (~/code/online-anonymity-from-scratch-in-rust/code/carbon)
+warning: failed running `"xcrun" "--sdk" "macosx" "--show-sdk-path"` to find MacOSX.sdk
+  |
+  = note: xcrun: error: missing DEVELOPER_DIR path: /nowhere
+  = note: the SDK is needed by the linker to know where to find symbols in system libraries and for embedding the SDK version in the final object file
+  = note: found active developer directory at "/nowhere"
+
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "~/code/online-anonymity-from-scratch-in-rust/code/../target/debug/build/carbon/9c39191cf2b4d6d9/out/rustcRHwiwD/symbols.o" "<11 object files omitted>" "~/code/online-anonymity-from-scratch-in-rust/target/debug/build/carbon/c55da3d3a431886f/out/libcarbon-c55da3d3a431886f.rlib" "<sysroot>/lib/rustlib/aarch64-apple-darwin/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-lSystem" "-lc" "-lm" "-arch" "arm64" "-mmacosx-version-min=11.0.0" "-o" "~/code/online-anonymity-from-scratch-in-rust/code/../target/debug/build/carbon/9c39191cf2b4d6d9/out/carbon" "-Wl,-dead_strip" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: xcrun: error: missing DEVELOPER_DIR path: /nowhere
+
+
+warning: `carbon` (bin "carbon") generated 1 warning
+error: could not compile `carbon` (bin "carbon") due to 1 previous error; 1 warning emitted
+[exit status 101]

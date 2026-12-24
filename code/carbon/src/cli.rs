@@ -5,6 +5,7 @@ use std::fs;
 use crate::big::Big;
 use crate::blind::{self, Variant};
 use crate::error::Error;
+use crate::fair;
 use crate::hex::{short, to_hex};
 use crate::pencil;
 use crate::prime::smallest_divisor;
@@ -20,7 +21,10 @@ const USAGE: &str = "use one of:
   carbon open NAME.public FILE
   carbon hash TEXT TEXT
   carbon envelope [--bits N] [--seed N] TEXT
-  carbon forge [--bits N] [--seed N]";
+  carbon forge [--bits N] [--seed N]
+  carbon buy [--seed N]
+  carbon fair [--seed N]
+  carbon cheat [--seed N]";
 
 /// Run one command and give back what it prints.
 pub fn run(words: &[String]) -> Result<String, Error> {
@@ -45,6 +49,9 @@ pub fn run(words: &[String]) -> Result<String, Error> {
             envelope(text, bits.unwrap_or(2048) as usize, &mut source(seed)?)
         }
         ["forge"] => forge(bits.unwrap_or(2048) as usize, &mut source(seed)?),
+        ["buy"] => fair::purchase(&mut source(seed)?),
+        ["fair"] => fair::day(&mut source(seed)?),
+        ["cheat"] => fair::cheats(&mut source(seed)?),
         _ => Err(Error::Usage(USAGE.to_string())),
     }
 }

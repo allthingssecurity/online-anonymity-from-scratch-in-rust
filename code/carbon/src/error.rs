@@ -24,6 +24,22 @@ pub enum Error {
     SigningFailed,
     /// Not a signature on this message by this key.
     BadSignature,
+    /// There is no key for coins of this value.
+    NoSuchValue(u64),
+    /// The bank does not know this name.
+    NoAccount(String),
+    /// Too little money in the account or in the wallet.
+    NotEnough,
+    /// Coins, price and change do not add up.
+    WrongAmount,
+    /// This serial number is on the bank's list.
+    AlreadySpent,
+    /// A message that makes no sense.
+    NotUnderstood,
+    /// The connection did not work.
+    Network(String),
+    /// The other side said no, for this reason.
+    Refused(String),
     /// Words on the command line that carbon does not know.
     Usage(String),
 }
@@ -41,6 +57,14 @@ impl fmt::Display for Error {
             Error::BlindingFailed => write!(f, "no undo number: try again"),
             Error::SigningFailed => write!(f, "the signing went wrong"),
             Error::BadSignature => write!(f, "the signature is not good"),
+            Error::NoSuchValue(v) => write!(f, "there are no coins of {v}"),
+            Error::NoAccount(name) => write!(f, "no account for {name}"),
+            Error::NotEnough => write!(f, "there is not enough money"),
+            Error::WrongAmount => write!(f, "the amounts do not add up"),
+            Error::AlreadySpent => write!(f, "this coin is already spent"),
+            Error::NotUnderstood => write!(f, "I don't understand"),
+            Error::Network(why) => write!(f, "no connection: {why}"),
+            Error::Refused(why) => write!(f, "{why}"),
             Error::Usage(text) => write!(f, "{text}"),
         }
     }

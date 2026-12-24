@@ -1,0 +1,22 @@
+random: seed 4
+baker to bank
+    withdraw baker 8:62d2c805…b7465219
+bank to baker
+    ok acb07ea3…8a2c5d2a
+baker to lemonade
+    price
+lemonade to baker
+    ok 5
+baker to lemonade
+    pay 8:64ebe8ba…bab154b6:bb28654d…4169f50a /
+    2:2a5c862f…5f85bf27 1:1ea7e1fb…063472a4
+lemonade to bank
+    deposit lemonade 5 8:64ebe8ba…bab154b6:bb28654d…4169f50a /
+    2:2a5c862f…5f85bf27 1:1ea7e1fb…063472a4
+bank to lemonade
+    ok 9c2cdcd1…e3d4da1d 68bd4d69…2b6abb82
+lemonade to baker
+    ok 9c2cdcd1…e3d4da1d 68bd4d69…2b6abb82
+in the wallet: coins of 2 and 1
+baker's account: 92
+lemonade's account: 5
