@@ -1,0 +1,6 @@
+RFC 9578   key   request  response  token
+example 1  same  same     same      same
+example 2  same  same     same      same
+example 3  same  same     same      same
+example 4  same  same     same      same
+example 5  same  same     same      same

@@ -50,6 +50,10 @@ pub enum Error {
     BadPoint,
     /// A proof of sameness that does not hold.
     BadProof,
+    /// A web message that could not be sent, or not be read.
+    Http(String),
+    /// A token that this site or this issuer does not take.
+    Token(&'static str),
     /// Words on the command line that carbon does not know.
     Usage(String),
 }
@@ -80,6 +84,8 @@ impl fmt::Display for Error {
             Error::Refused(why) => write!(f, "{why}"),
             Error::BadPoint => write!(f, "not a point on the curve"),
             Error::BadProof => write!(f, "the proof is not good"),
+            Error::Http(why) => write!(f, "{why}"),
+            Error::Token(why) => write!(f, "{why}"),
             Error::Usage(text) => write!(f, "{text}"),
         }
     }

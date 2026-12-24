@@ -1,0 +1,16 @@
+random: seed 7
+visitor  GET /tickets
+site     401: a token, please
+visitor  POST /token-request, 3379242abf7e4084
+issuer   200: an answer of 256 bytes
+visitor  GET /tickets, token of 354 bytes
+site     200: one ticket for Saturday
+what each side wrote down
+issuer   code 3379242abf7e4084, envelope 3900c125…6ea3b657
+site     nonce 96ff13b9…c0957070, signature 5f312e1f…462fc66a
+cheats
+the same token again    401: this token was used before
+a changed nonce         401: the signature is not good
+a token for the raffle  401: made for another challenge
+a third token           403: this code has no tokens left
+a code from nowhere     403: nobody vouches for this visitor

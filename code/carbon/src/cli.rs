@@ -14,6 +14,7 @@ use crate::random::Random;
 use crate::rsa::{PublicKey, SecretKey};
 use crate::sha512::sha384;
 use crate::small_coins;
+use crate::tickets;
 
 const USAGE: &str = "use one of:
   carbon pencil [SLIP SECRET]
@@ -32,13 +33,16 @@ const USAGE: &str = "use one of:
   carbon points [SLIP SECRET]
   carbon smallcoin [--seed N]
   carbon sizes [--seed N]
-  carbon marked [--seed N]";
+  carbon marked [--seed N]
+  carbon tickets [--seed N]
+  carbon site [--port N] [--seed N]";
 
 /// Run one command and give back what it prints.
 pub fn run(words: &[String]) -> Result<String, Error> {
     let mut words = words.to_vec();
     let bits = option(&mut words, "--bits")?;
     let seed = option(&mut words, "--seed")?;
+    let port = option(&mut words, "--port")?;
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
     match words[..] {
         [] => Ok(format!("carbon {}", env!("CARGO_PKG_VERSION"))),
@@ -69,6 +73,12 @@ pub fn run(words: &[String]) -> Result<String, Error> {
         ["smallcoin"] => small_coins::coin(&mut source(seed)?),
         ["sizes"] => small_coins::sizes(&mut source(seed)?),
         ["marked"] => small_coins::marked(&mut source(seed)?),
+        ["tickets"] => tickets::sale(&mut source(seed)?),
+        ["site"] => {
+            let port = u16::try_from(port.unwrap_or(8077))
+                .map_err(|_| Error::Usage("no such port".to_string()))?;
+            tickets::open_site(port, &mut source(seed)?)
+        }
         _ => Err(Error::Usage(USAGE.to_string())),
     }
 }

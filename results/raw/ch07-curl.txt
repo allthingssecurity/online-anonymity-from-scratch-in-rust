@@ -1,0 +1,7 @@
+HTTP/1.1 401 Unauthorized
+Content-Type: text/plain
+WWW-Authenticate: PrivateToken challenge="AAIAE2lzc3Vlci5mYWlyLmV4YW1wbG
+Content-Length: 16
+Connection: close
+
+a token, please
