@@ -1,0 +1,13 @@
+random: seed 5
+a coin spent at two stalls, 10000 times
+pairs  no name found  expected
+    1           5036    5000.0
+    2           2518    2500.0
+    5            290     312.5
+   10             13       9.8
+one coin with a false name, 1000 times
+prepared  signed  expected
+       2     522     500.0
+       5     204     200.0
+      10     112     100.0
+      20      46      50.0

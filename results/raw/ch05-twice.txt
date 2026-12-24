@@ -1,0 +1,13 @@
+random: seed 6
+baker     prepares 20 coins
+bank      opens 19, signs number 13 unopened
+lemonade  the coin is good, sold
+books     the coin is good, sold
+pair  lemonade saw             books saw
+   1  right c6851f1c…bb54dbb5  right c6851f1c…bb54dbb5
+   2  right c3af4013…9865025c  left  a1ce2b76…9865025c
+   3  left  fa9b1296…a5851ae8  left  fa9b1296…a5851ae8
+   4  right 2fd84565…2e8c273f  left  4db92e00…2e8c273f
+   5  left  95e5ecf3…be2baa1a  right f7848796…be2baa1a
+bank      from lemonade: a new coin
+bank      from books: spent twice by: baker

@@ -34,6 +34,12 @@ pub enum Error {
     WrongAmount,
     /// This serial number is on the bank's list.
     AlreadySpent,
+    /// The halves in an opened coin do not make the buyer's name.
+    WrongName,
+    /// An opened coin is not the one that was in the envelope.
+    WrongEnvelope,
+    /// A half that does not fit its closed box.
+    WrongHalf,
     /// A message that makes no sense.
     NotUnderstood,
     /// The connection did not work.
@@ -62,6 +68,9 @@ impl fmt::Display for Error {
             Error::NotEnough => write!(f, "there is not enough money"),
             Error::WrongAmount => write!(f, "the amounts do not add up"),
             Error::AlreadySpent => write!(f, "this coin is already spent"),
+            Error::WrongName => write!(f, "this is the wrong name"),
+            Error::WrongEnvelope => write!(f, "the envelope held another coin"),
+            Error::WrongHalf => write!(f, "this half does not fit"),
             Error::NotUnderstood => write!(f, "I don't understand"),
             Error::Network(why) => write!(f, "no connection: {why}"),
             Error::Refused(why) => write!(f, "{why}"),

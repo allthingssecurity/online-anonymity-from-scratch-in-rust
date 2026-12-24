@@ -6,6 +6,7 @@ use crate::big::Big;
 use crate::blind::{self, Variant};
 use crate::error::Error;
 use crate::fair;
+use crate::field;
 use crate::hex::{short, to_hex};
 use crate::pencil;
 use crate::prime::smallest_divisor;
@@ -24,7 +25,9 @@ const USAGE: &str = "use one of:
   carbon forge [--bits N] [--seed N]
   carbon buy [--seed N]
   carbon fair [--seed N]
-  carbon cheat [--seed N]";
+  carbon cheat [--seed N]
+  carbon twice [--seed N]
+  carbon chances [--seed N]";
 
 /// Run one command and give back what it prints.
 pub fn run(words: &[String]) -> Result<String, Error> {
@@ -52,6 +55,8 @@ pub fn run(words: &[String]) -> Result<String, Error> {
         ["buy"] => fair::purchase(&mut source(seed)?),
         ["fair"] => fair::day(&mut source(seed)?),
         ["cheat"] => fair::cheats(&mut source(seed)?),
+        ["twice"] => field::twice(&mut source(seed)?),
+        ["chances"] => field::chances(&mut source(seed)?),
         _ => Err(Error::Usage(USAGE.to_string())),
     }
 }
