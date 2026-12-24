@@ -1,0 +1,6 @@
+random: seed 3
+bare numbers: signatures on 5 and 4, multiplied
+  opens to 20
+padded slips: signatures on 5 and 4, multiplied
+  opens to 39087c3e…d51aeaa4
+  as a signature on 20: the signature is not good

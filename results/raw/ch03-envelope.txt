@@ -1,0 +1,8 @@
+random: seed 3
+bank     public key e0bfe0e6…5e49f887, 2048 bits
+visitor  slip      953364df…69702035
+visitor  sends     6a047ad9…5060d069
+bank     returns   7ee4f0c5…6c95017b
+visitor  signature 7021b74d…cad597f3
+stall    this slip: good
+stall    one bit changed: the signature is not good

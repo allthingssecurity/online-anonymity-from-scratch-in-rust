@@ -1,0 +1,8 @@
+RFC 9474                envelope  answer  signature
+1 PSS-Randomized        same      same    same
+2 PSSZERO-Randomized    same      same    same
+3 PSS-Deterministic     same      same    same
+4 PSSZERO-Deterministic same      same    same
+forgery of 2026, a key of 1024 bits
+  published target    804fbc7e…20368eb8
+  signature opens to  804fbc7e…20368eb8

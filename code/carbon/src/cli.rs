@@ -3,18 +3,24 @@
 use std::fs;
 
 use crate::big::Big;
+use crate::blind::{self, Variant};
 use crate::error::Error;
+use crate::hex::{short, to_hex};
 use crate::pencil;
 use crate::prime::smallest_divisor;
 use crate::random::Random;
 use crate::rsa::{PublicKey, SecretKey};
+use crate::sha512::sha384;
 
 const USAGE: &str = "use one of:
   carbon pencil [SLIP SECRET]
   carbon split NUMBER
   carbon keygen [--bits N] [--seed N] NAME
   carbon sign NAME.secret NUMBER FILE
-  carbon open NAME.public FILE";
+  carbon open NAME.public FILE
+  carbon hash TEXT TEXT
+  carbon envelope [--bits N] [--seed N] TEXT
+  carbon forge [--bits N] [--seed N]";
 
 /// Run one command and give back what it prints.
 pub fn run(words: &[String]) -> Result<String, Error> {
@@ -34,6 +40,11 @@ pub fn run(words: &[String]) -> Result<String, Error> {
         }
         ["sign", key, n, file] => sign(key, number(n)?, file),
         ["open", key, file] => open(key, file),
+        ["hash", one, two] => Ok(hash(one, two)),
+        ["envelope", text] => {
+            envelope(text, bits.unwrap_or(2048) as usize, &mut source(seed)?)
+        }
+        ["forge"] => forge(bits.unwrap_or(2048) as usize, &mut source(seed)?),
         _ => Err(Error::Usage(USAGE.to_string())),
     }
 }
@@ -73,6 +84,94 @@ fn open(key: &str, file: &str) -> Result<String, Error> {
     let signature = Big::from_hex(read(file)?.trim())?;
     let message = key.raw_open(&signature)?;
     Ok(format!("the signature opens to {message}"))
+}
+
+/// The hashes of two texts, and how much they differ.
+fn hash(one: &str, two: &str) -> String {
+    let (a, b) = (sha384(one.as_bytes()), sha384(two.as_bytes()));
+    let differ: u32 = a.iter().zip(b).map(|(x, y)| (x ^ y).count_ones()).sum();
+    let show =
+        |text: &str, hash: &[u8]| format!("{}  {text}", short(&to_hex(hash)));
+    format!(
+        "{}\n{}\nbits that differ: {differ} of 384",
+        show(one, &a),
+        show(two, &b)
+    )
+}
+
+/// One slip, from the visitor to the bank and on to a stall.
+fn envelope(
+    text: &str,
+    bits: usize,
+    random: &mut Random,
+) -> Result<String, Error> {
+    let show = |bytes: &[u8]| short(&to_hex(bytes));
+    let variant = Variant::PSS_RANDOMIZED;
+    let mut lines = vec![random.describe()];
+    let bank = SecretKey::generate(bits, random)?;
+    let key = &bank.public;
+    lines.push(format!("bank     public key {}, {bits} bits", key.n));
+
+    let prepared = blind::prepare(variant, text.as_bytes(), random)?;
+    lines.push(format!("visitor  slip      {}", show(&prepared)));
+    let blinded = blind::blind(key, variant, &prepared, random)?;
+    lines.push(format!("visitor  sends     {}", show(&blinded.message)));
+    let signed = blind::blind_sign(&bank, &blinded.message)?;
+    lines.push(format!("bank     returns   {}", show(&signed)));
+    let signature =
+        blind::finalize(key, variant, &prepared, &signed, &blinded.undo)?;
+    lines.push(format!("visitor  signature {}", show(&signature)));
+
+    let verdict =
+        |slip: &[u8]| match blind::verify(key, variant, slip, &signature) {
+            Ok(()) => "good".to_string(),
+            Err(problem) => problem.to_string(),
+        };
+    lines.push(format!("stall    this slip: {}", verdict(&prepared)));
+    let mut changed = prepared.clone();
+    if let Some(last) = changed.last_mut() {
+        *last ^= 1;
+    }
+    lines.push(format!("stall    one bit changed: {}", verdict(&changed)));
+    Ok(lines.join("\n"))
+}
+
+/// Multiply two signatures, first on bare numbers and then on padded ones.
+fn forge(bits: usize, random: &mut Random) -> Result<String, Error> {
+    let mut lines = vec![random.describe()];
+    let bank = SecretKey::generate(bits, random)?;
+    let key = &bank.public;
+
+    let five = bank.raw_sign(&Big::from_u64(5))?;
+    let four = bank.raw_sign(&Big::from_u64(4))?;
+    let forged = five.mul_on(&four, &key.n);
+    lines.push("bare numbers: signatures on 5 and 4, multiplied".to_string());
+    lines.push(format!("  opens to {}", key.raw_open(&forged)?));
+
+    // No random parts, so that the same slips give the same signatures.
+    let variant = Variant::PSSZERO_DETERMINISTIC;
+    let mut product = Big::one();
+    for slip in ["5", "4"] {
+        let blinded = blind::blind(key, variant, slip.as_bytes(), random)?;
+        let signed = blind::blind_sign(&bank, &blinded.message)?;
+        let signature = blind::finalize(
+            key,
+            variant,
+            slip.as_bytes(),
+            &signed,
+            &blinded.undo,
+        )?;
+        product = product.mul_on(&Big::from_bytes(&signature), &key.n);
+    }
+    lines.push("padded slips: signatures on 5 and 4, multiplied".to_string());
+    lines.push(format!("  opens to {}", key.raw_open(&product)?));
+    let bytes = product.to_bytes(key.len_bytes())?;
+    let verdict = match blind::verify(key, variant, b"20", &bytes) {
+        Ok(()) => "good".to_string(),
+        Err(problem) => problem.to_string(),
+    };
+    lines.push(format!("  as a signature on 20: {verdict}"));
+    Ok(lines.join("\n"))
 }
 
 /// Takes `--name N` out of the words, wherever it stands.
